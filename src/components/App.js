@@ -2,12 +2,28 @@
 import React from "react";
 import './../styles/App.css';
 
-const App = () => {
+import  { useState } from "react";
+import Login from "./Login";
+
+function App() {
+  // ✅ Parent State
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   return (
     <div>
-        {/* Do not remove the main div */}
+      <h2>Parent Component</h2>
+
+      {isLoggedIn ? (
+        <p> User is Logged In</p>
+      ) : (
+        <p> User is Not Logged In</p>
+      )}
+
+      {/* ✅ Passing state & updater to child */}
+      <Login isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
+
